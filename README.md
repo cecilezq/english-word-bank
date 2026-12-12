@@ -10,7 +10,11 @@ A business English word bank for renewable energy operations and maintenance (O&
 | `words.csv` | Every word: English, Chinese, a work example, accepted answers, tip, past mistakes, and current status (`new`, `review` = review again, `known`). Updated daily. / 全部词汇及当前掌握状态，每天更新。 |
 | `mistakes.md` | Mistake notebook: what was answered wrong, why, and a memory tip. / 错题本：答错了什么、为什么、记忆提示。 |
 | `coach-skill.md` | How to coach: six modes (correct, how do I say, prepare, role-play, quiz, learn from today), a work glossary, and role-play scenarios. / 辅导方法：六种模式、工作词汇表和情景对话库。 |
-| `english-word-bank.html` | Flashcard and quiz app. Open it in any browser; it loads the latest `words.csv`. Progress is saved in that browser. / 背单词和测验应用，任何浏览器都能打开，自动加载最新词汇，进度保存在该浏览器。 |
+| `english-word-bank.html`, `index.html` | Flashcard and quiz app. Open it in any browser; it loads the latest `words.csv`. Progress is saved in that browser. / 背单词和测验应用，任何浏览器都能打开，自动加载最新词汇，进度保存在该浏览器。 |
+
+## Open the app / 打开应用
+
+https://cecilezq.github.io/english-word-bank/ (`index.html` is the same app as `english-word-bank.html`. / 与 `english-word-bank.html` 是同一个应用。)
 
 ## For AI assistants / 给 AI 助手
 
@@ -28,3 +32,7 @@ Raw file links / 原始文件链接:
 ## Prompt to paste into any AI / 可直接粘贴给任何 AI 的提示语
 
 > Read https://raw.githubusercontent.com/cecilezq/english-word-bank/main/coach-skill.md, https://raw.githubusercontent.com/cecilezq/english-word-bank/main/words.csv and https://raw.githubusercontent.com/cecilezq/english-word-bank/main/mistakes.md. Then quiz me with 10 questions, starting with my review words.
+
+## Sync / 同步
+
+Claude updates `words.csv` and `mistakes.md` every evening (Malaysia time) with `scripts/sync.js`. / Claude 每晚（马来西亚时间）用 `scripts/sync.js` 更新词库和错题本。

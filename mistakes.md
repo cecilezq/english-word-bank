@@ -5,12 +5,21 @@ Words the learner got wrong, why, and a memory tip. Quiz these first. The curren
 
 ## Review now / 现在需要复习
 
-| Word / 词 | Status / 状态 | Last result / 最近结果 |
-|---|---|---|
-| point it out candidly (坦率指出) | review again | Missed in the app, 2026-12-12 / 2026-12-12 在应用中答错 |
-| paper trail (书面证据) | review again | Missed in the app, 2026-12-12 / 2026-12-12 在应用中答错 |
-| EPCC (设计、采购、施工和调试总承包) | review again | Missed in the app, 2026-12-12 / 2026-12-12 在应用中答错 |
-| hold off on (暂缓) | new (1 correct) | Was "hand off on" in quiz 2; correct once in the app since / 第 2 次小测答成 hand off on；之后在应用中答对 1 次 |
+Updated automatically every evening. 每晚自动更新。
+
+<!-- review:start -->
+| Word / 词 | 中文 | Status / 状态 | Misses in app / 应用中答错 | Last practised / 最近练习 |
+|---|---|---|---|---|
+| point it out candidly | 坦率指出 | review again / 需复习 | 1 | 2026-12-12 |
+| paper trail | 书面证据 | review again / 需复习 | 1 | 2026-12-12 |
+| EPCC | 设计、采购、施工和调试总承包 | review again / 需复习 | 1 | 2026-12-12 |
+| lead with the conclusion | 先说结论 | new / 新词 | 0 | - |
+| delegate by outcome | 按结果授权 | new / 新词 | 0 | - |
+| odd one out | 唯一的例外 | new / 新词 | 0 | - |
+| hold off on | 暂缓 | new / 新词 | 0 | 2026-12-11 |
+| root cause analysis (RCA) | 根本原因分析 | new / 新词 | 0 | - |
+| discuss (no "about") | 讨论（不加 about） | new / 新词 | 0 | - |
+<!-- review:end -->
 
 Not yet tested / 尚未测试：escalate, near miss, best guess (quiz 2, questions 8–10 / 第 2 次小测第 8–10 题).
 
