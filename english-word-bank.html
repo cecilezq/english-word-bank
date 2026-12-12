@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English word bank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and exact, for one engineer becoming a GM
+   IDEA a lockout safety tag from an O&M site: each word is a tag you clip on, check, and clear
+   PICTURE the large yellow tag card at the top of Practice, with hole, status strip and blank sentence
+   COLOUR ink #12202b band, safety yellow #ffcf1a tags, red #d93a2b for review again, teal #0f8a7e for known
+   TYPE Barlow Condensed 700 for labels and English answers, Inter for text
+   LAYOUT laptop: ink header with progress meter, tabs, tag centred with controls below; phone: same order, stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d161d);--ink:light-dark(#12202b,#e8eef2);--soft:light-dark(#5b6a75,#9aabb6);--line:light-dark(#dfe5e9,#24333e);--panel:light-dark(#f3f6f8,#15222b);--band:#12202b;--tag:#ffcf1a;--tagink:#1a1405;--red:#d93a2b;--teal:#0f8a7e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3vw,40px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+header{background:var(--band);color:#eef3f6}
+h1{font:700 clamp(34px,5vw,48px)/1.05 "Barlow Condensed",Inter,sans-serif;letter-spacing:-.01em;margin:0}
+.sub{color:#b9c7d1;margin:6px 0 18px}
+.meter{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#24333e}
+.meter i{display:block;height:100%;transition:width .4s}
+.counts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px;font-size:14px;color:#dce5eb}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
+nav button{font:600 15px Inter,sans-serif;background:transparent;color:#dce5eb;border:1px solid #3a4b57;border-radius:22px;padding:10px 16px;min-height:44px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--tag);color:var(--tagink);border-color:var(--tag)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+main .band{padding-top:28px}
+.tag{position:relative;margin:0 auto;max-width:560px;background:var(--tag);color:var(--tagink);border-radius:18px 18px 22px 22px;padding:58px clamp(20px,4vw,40px) 30px;box-shadow:0 2px 0 #c99f00,0 14px 30px -18px #0008}
+.tag::before{content:"";position:absolute;top:18px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 5px #e2b400}
+.strip{position:absolute;top:0;left:0;right:0;height:10px;border-radius:18px 18px 0 0}
+.state{font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.02em;display:inline-block;padding:3px 10px;border-radius:4px;color:#fff;margin-bottom:12px}
+.zh{font-size:clamp(26px,4vw,34px);font-weight:600;line-height:1.2;margin:0 0 14px}
+.ex{font-size:18px;line-height:1.5;margin:0}
+.blank{display:inline-block;border-bottom:3px solid var(--tagink);min-width:4em;padding:0 4px;font-weight:600}
+.ans{font:700 clamp(30px,5vw,42px)/1.05 "Barlow Condensed",sans-serif;margin:18px 0 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.note{font-size:15px;border-top:1px dashed #0006;margin-top:16px;padding-top:12px}
+.note b{font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.btn{font:600 16px Inter,sans-serif;min-height:48px;padding:10px 20px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.bad{border-color:var(--red);color:var(--red)}
+.btn.good{border-color:var(--teal);background:var(--teal);color:#fff}
+.say{width:44px;height:44px;border-radius:50%;border:2px solid var(--tagink);background:transparent;color:var(--tagink);cursor:pointer;display:none;font:700 18px Inter,sans-serif}
+.say.on{display:inline-grid;place-items:center}
+.meta{text-align:center;color:var(--soft);font-size:14px;margin-top:14px}
+.qbox{max-width:620px;margin:0 auto}
+.qhead{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin-bottom:10px}
+.qbar{height:6px;background:var(--line);border-radius:3px;margin-bottom:22px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--tag)}
+label.l{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],input[type=search]{font:16px Inter,sans-serif;width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.fb{margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--panel)}
+.fb.ok{border-left:6px solid var(--teal)}.fb.no{border-left:6px solid var(--red)}
+.score{font:700 72px/1 "Barlow Condensed",sans-serif;margin:6px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.mc{background:var(--panel);border-radius:12px;padding:16px 18px;border-top:6px solid var(--red)}
+.mc h3{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:0 0 4px}
+.mc s{color:var(--red)}
+.mc p{margin:6px 0;font-size:15px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tools input{flex:1 1 220px}
+.chip{font:600 14px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td.en{font-weight:600;white-space:nowrap}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:12px;color:#fff;white-space:nowrap}
+footer{color:var(--soft);font-size:14px;padding-bottom:40px}
+.today{max-width:560px;margin:0 auto 18px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;background:var(--panel);border-radius:12px;padding:12px 16px;font-size:15px}
+.today b{font-weight:600}
+.today .btn{min-height:44px;padding:6px 14px;font-size:15px}
+.add{background:var(--panel);border-radius:12px;padding:16px 18px;margin-bottom:22px}
+.add h2{font:700 24px/1.1 "Barlow Condensed",sans-serif;margin:0 0 4px}
+.add form{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.add input{flex:1 1 240px}
+.src{font-size:13px;margin-top:8px}
+.src a{color:inherit}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:flex;gap:12px}.stack td::before{content:attr(data-l);color:var(--soft);flex:0 0 5.5em}td.en{white-space:normal}.tag{padding-top:54px}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>English word bank</h1>
+<p class="sub">商务英语词汇银行：运维、管理与财务工作用语</p>
+<div class="meter" id="meter" aria-hidden="true"></div>
+<div class="counts" id="counts"></div>
+<nav role="tablist">
+<button id="t-practice" role="tab" aria-selected="true" data-v="practice">Practice 练习</button>
+<button id="t-quiz" role="tab" aria-selected="false" data-v="quiz">Quiz 测验</button>
+<button id="t-mistakes" role="tab" aria-selected="false" data-v="mistakes">Mistakes 错题本</button>
+<button id="t-all" role="tab" aria-selected="false" data-v="all">All words 词库</button>
+</nav>
+</div></header>
+<main>
+<section class="band" id="v-practice"><div class="wrap"><div class="today" id="today" hidden></div><div id="practice"></div></div></section>
+<section class="band" id="v-quiz" hidden><div class="wrap qbox" id="quiz"></div></section>
+<section class="band" id="v-mistakes" hidden><div class="wrap"><p style="margin-top:0">Words you got wrong, with why and a memory tip. 答错过的词，附错因和记忆提示。</p><div class="cards" id="mistakes"></div></div></section>
+<section class="band" id="v-all" hidden><div class="wrap">
+<div class="add"><h2>Add a word 添加单词</h2><p style="margin:0;font-size:15px">Type an English word or phrase you met at work. Claude fills in the Chinese, a work sentence and a tip. 输入工作中遇到的英文单词或短语，Claude 会补充中文、工作例句和记忆提示。</p>
+<form id="addf"><input type="text" id="addw" placeholder="e.g. force majeure" aria-label="English word or phrase" autocomplete="off"><button class="btn pri" id="addb">Add 添加</button></form><p id="addmsg" class="src" aria-live="polite"></p></div>
+<div class="tools"><input type="search" id="q" placeholder="Search English or 中文" aria-label="Search"><button class="chip" data-f="all" aria-pressed="true">All 全部</button><button class="chip" data-f="review" aria-pressed="false">Review again 需复习</button><button class="chip" data-f="new" aria-pressed="false">New 新词</button><button class="chip" data-f="known" aria-pressed="false">Known 已掌握</button></div>
+<div class="scroll"><table class="stack"><thead><tr><th>English</th><th>中文</th><th>Example at work</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap" id="save">Loading the latest words… 正在加载最新词汇…</div></footer>
+<script>
+{
+const DECK=[
+{id:"lead",en:"lead with the conclusion",zh:"先说结论",ex:"Let me lead with the conclusion: we'll miss the availability target this month.",cl:"lead with the conclusion",ans:["lead with the conclusion"],wrong:"conclude",why:"conclude 是在结尾总结收尾；lead with 是开头先说。",tip:"lead = 领头，放在最前面",s:"new",k:1},
+{id:"good",en:"good enough",zh:"足够好",ex:"This draft is good enough to send; we can refine it next week.",cl:"good enough",ans:["good enough"],s:"new",k:1},
+{id:"deleg",en:"delegate by outcome",zh:"按结果授权",ex:"I'll delegate by outcome: you decide how, and I'll check in on Friday.",cl:"delegate by outcome",ans:["delegate by outcome"],wrong:"approve",why:"approve 是批准；delegate 是把工作交给别人做。",tip:"给结果，不管方法：by outcome",s:"new",k:1},
+{id:"guess",en:"best guess",zh:"最佳推测",ex:"The start date is my best guess, not confirmed yet.",cl:"best guess",ans:["best guess"],s:"new",k:0},
+{id:"cand",en:"point it out candidly",zh:"坦率指出",ex:"If my assumption is wrong, please point it out candidly.",cl:"point it out candidly",ans:["point it out candidly"],s:"new",k:0},
+{id:"odd",en:"odd one out",zh:"唯一的例外",ex:"Site C is the odd one out; every other site met the target.",cl:"odd one out",ans:["odd one out"],wrong:"example",why:"固定说法，指一组里唯一不同的那个。",tip:"odd = 奇怪的、单出来的",s:"new",k:1},
+{id:"paper",en:"paper trail",zh:"书面证据",ex:"Without a signed form, we have no paper trail if the case goes to court.",cl:"paper trail",ans:["paper trail"],wrong:"certification",why:"certification 是认证证书；paper trail 是能证明经过的书面记录。",tip:"一路留下的纸面痕迹",s:"new",k:1},
+{id:"hold",en:"hold off on",zh:"暂缓",ex:"Let's hold off on the new software until the pilot results are in.",cl:"hold off on",ans:["hold off on"],wrong:"stop → hand off on",why:"stop 可能是彻底不做；hand off 是移交给别人；hold off on 才是暂缓，之后还会做。",tip:"hold = 先按住等一等；hand = 用手递出去",s:"review",k:0},
+{id:"rca",en:"root cause analysis (RCA)",zh:"根本原因分析",ex:"We'll share the root cause analysis by Friday.",cl:"root cause analysis",ans:["root cause analysis","rca"],wrong:"resource",why:"完全不同的词。root cause = 根本原因，analysis = 分析。",tip:"root = 树根，问题的根",s:"new",k:1},
+{id:"disc",en:"discuss (no \"about\")",zh:"讨论（不加 about）",ex:"We need to discuss the payment terms with the client.",cl:"discuss",ans:["discuss"],wrong:"discuss about",why:"discuss 直接接宾语；talk about 才需要 about。",tip:"discuss = talk about，about 已经包含在里面",s:"new",k:1},
+{id:"hand",en:"hand off",zh:"移交（给某人）",ex:"I'll hand off the spare parts plan to the site lead next week.",cl:"hand off",ans:["hand off"],s:"new",k:0},
+{id:"cash",en:"cash flow",zh:"现金流",ex:"Profit is fine, but cash flow is tight because clients pay late.",cl:"cash flow",ans:["cash flow"],s:"new",k:1},
+{id:"info",en:"information (uncountable)",zh:"信息（不可数，不加 s）",ex:"We received a lot of information from the site team yesterday.",cl:"information",ans:["information"],s:"new",k:1},
+{id:"esc",en:"escalate",zh:"上报 / 升级处理",ex:"If the vendor doesn't respond within 48 hours, escalate it to me.",cl:"escalate",ans:["escalate"],s:"new",k:0},
+{id:"near",en:"near miss",zh:"未遂事件",ex:"Please report every near miss, even if nobody was hurt.",cl:"near miss",ans:["near miss"],s:"new",k:0}
+];
+for(const c of DECK)c.base=true;
+let ALL=DECK.slice();
+const COL={review:"#d93a2b",new:"#b38700",known:"#0f8a7e"};
+const LBL={review:"Review again 需复习",new:"New 新词",known:"Known 已掌握"};
+const LKEY="wordbank-progress-v1",CKEY="wordbank-custom-v1",DKEY="wordbank-days-v1";
+let prog={},custom=[],days=[];
+try{prog=JSON.parse(localStorage.getItem(LKEY)||"{}")||{}}catch(e){prog={}}
+try{custom=JSON.parse(localStorage.getItem(CKEY)||"[]")||[]}catch(e){custom=[]}
+try{days=JSON.parse(localStorage.getItem(DKEY)||"[]")||[]}catch(e){days=[]}
+const st=c=>prog[c.id]||{status:c.s||"new",streak:c.k||0,seen:0,miss:0};
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const norm=s=>String(s).toLowerCase().replace(/[^a-z\s]/g," ").replace(/\s+/g," ").trim();
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let db=null,col=null,loaded=false,pending={},tts=null,sample=null,dbWords=[];
+
+function valid(w){return w&&typeof w.en==="string"&&typeof w.ex==="string"&&typeof w.zh==="string"&&w.id}
+function rebuild(){
+  const seen=new Set(DECK.map(c=>c.id));const extra=[];
+  for(const w of dbWords.concat(custom)){if(!valid(w)||seen.has(w.id))continue;seen.add(w.id);
+    const cl=w.cl&&w.ex.includes(w.cl)?w.cl:(w.ex.toLowerCase().includes(String(w.en).toLowerCase())?w.ex.substr(w.ex.toLowerCase().indexOf(w.en.toLowerCase()),w.en.length):w.en);
+    extra.push({...w,cl,ans:Array.isArray(w.ans)&&w.ans.length?w.ans:[cl]});}
+  ALL=DECK.concat(extra);
+}
+function markDay(){const t=today();if(days.includes(t))return;days.push(t);try{localStorage.setItem(DKEY,JSON.stringify(days))}catch(e){}
+  if(col&&loaded)db.doc(col+"/meta-days").set({id:"meta-days",days}).catch(()=>{});renderToday();}
+function record(c,ok){
+  const p={...st(c)};
+  p.seen=(p.seen||0)+1;
+  if(ok){p.streak=(p.streak||0)+1;p.status=p.streak>=2||p.status==="known"?"known":"new";}
+  else{p.streak=0;p.status="review";p.miss=(p.miss||0)+1;}
+  p.last=new Date().toLocaleString();p.id=c.id;
+  prog[c.id]=p;
+  try{localStorage.setItem(LKEY,JSON.stringify(prog))}catch(e){}
+  if(col){if(loaded)write(c.id,p);else pending[c.id]=p;}
+  markDay();renderHead();
+}
+function write(id,p){db.doc(col+"/"+id).set(p).catch(()=>{$("save").textContent="Couldn't save to your account just now; progress is kept in this browser. 暂时无法保存到账号，进度已存在本浏览器。"})}
+
+function renderHead(){
+  const n={review:0,new:0,known:0};ALL.forEach(c=>n[st(c).status]++);
+  $("meter").innerHTML=["review","new","known"].map(k=>`<i style="width:${n[k]/ALL.length*100}%;background:${COL[k]}"></i>`).join("");
+  $("counts").innerHTML=["review","new","known"].map(k=>`<span><span class="dot" style="background:${COL[k]}"></span>${LBL[k]} <b>${n[k]}</b></span>`).join("")+`<span>Total 共 <b>${ALL.length}</b></span>`;
+}
+function streakDays(){let n=0;const d=new Date();if(!days.includes(today()))d.setDate(d.getDate()-1);
+  for(;;){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(days.includes(k)){n++;d.setDate(d.getDate()-1)}else break;}return n;}
+function renderToday(){
+  const fresh=ALL.filter(c=>c.added===today()&&!c.base);const done=days.includes(today());const s=streakDays();
+  const el=$("today");el.hidden=false;
+  el.innerHTML=`<span>${fresh.length?`<b>${fresh.length} new word${fresh.length>1?"s":""} today</b> 今日新词 ${fresh.length} 个`:`No new words yet today 今天还没有新词`}</span>
+  <span>${done?"Practised today ✓ 今日已练习":"Not practised today 今天还没练习"}</span><span>Streak 连续 <b>${s}</b> day${s===1?"":"s"}</span>
+  ${fresh.length?`<button class="btn" id="todayb">Practise today's words 练今日新词</button>`:""}`;
+  if(fresh.length)$("todayb").onclick=()=>{queue=fresh.slice();shown=false;renderPractice();};
+}
+
+/* Practice */
+let queue=[],cur=null,shown=false;
+function buildQueue(){const o={review:0,new:1,known:2};queue=ALL.slice().sort((a,b)=>o[st(a).status]-o[st(b).status]||Math.random()-.5);}
+function cloze(c){const i=c.ex.indexOf(c.cl);const n=c.cl.split(" ").length;if(i<0)return esc(c.ex);return esc(c.ex.slice(0,i))+`<span class="blank">${n>1?n+" words":"1 word"}</span>`+esc(c.ex.slice(i+c.cl.length));}
+function srcLine(c){return c.src&&/^https:\/\//.test(c.src)?`<p class="src">Source 来源：<a href="${esc(c.src)}" target="_blank" rel="noopener">${esc(c.srcTitle||"news article")}</a></p>`:""}
+function renderPractice(){
+  if(!queue.length)buildQueue();
+  cur=queue[0];const p=st(cur);
+  const left=queue.length;
+  $("practice").innerHTML=`<div class="tag"><div class="strip" style="background:${COL[p.status]}"></div>
+  <span class="state" style="background:${COL[p.status]}">${LBL[p.status]}</span>
+  <p class="zh">${esc(cur.zh)}</p>
+  <p class="ex">${shown?esc(cur.ex):cloze(cur)}</p>
+  ${shown?`<div class="ans">${esc(cur.en)}<button class="say ${tts?"on":""}" id="say" aria-label="Hear it">▶</button></div>
+  ${cur.wrong?`<div class="note"><b>Your earlier answer 你之前的答案：</b>${esc(cur.wrong)}<br>${esc(cur.why)}<br><b>Tip 记忆：</b>${esc(cur.tip)}</div>`:(cur.tip?`<div class="note"><b>Tip 记忆：</b>${esc(cur.tip)}</div>`:"")}${srcLine(cur)}`:""}
+  </div>
+  <div class="row">${shown?`<button class="btn bad" id="no">Didn't know 不会</button><button class="btn good" id="yes">Knew it 会了</button>`:`<button class="btn pri" id="show">Show answer 显示答案</button>`}</div>
+  <p class="meta">${left} card${left>1?"s":""} left in this round 本轮还剩 ${left} 张 · Seen ${p.seen||0} times</p>`;
+  if(shown){$("no").onclick=()=>next(false);$("yes").onclick=()=>next(true);const s=$("say");if(s)s.onclick=()=>speak(cur.en+". "+cur.ex);}
+  else $("show").onclick=()=>{shown=true;renderPractice();};
+}
+function next(ok){record(cur,ok);queue.shift();if(!ok)queue.push(cur);shown=false;renderPractice();}
+
+/* Quiz */
+let qz=null;
+function newQuiz(only){
+  const o={review:0,new:1,known:2};
+  let pool=(only||ALL.slice()).sort((a,b)=>o[st(a).status]-o[st(b).status]||Math.random()-.5).slice(0,10);
+  pool.sort(()=>Math.random()-.5);
+  qz={items:pool,i:0,right:0,missed:[],answered:false};renderQuiz();
+}
+function renderQuiz(){
+  if(!qz)return newQuiz();
+  const q=qz.items[qz.i];
+  if(!q){
+    $("quiz").innerHTML=`<p style="margin:0">Score 得分</p><div class="score">${qz.right} / ${qz.items.length}</div>
+    ${qz.missed.length?`<p>Missed 答错：<b>${qz.missed.map(c=>esc(c.en)).join("、")}</b>. They're now in Review again. 已加入需复习。</p>`:`<p>All correct. 全部答对。</p>`}
+    <div class="row" style="justify-content:flex-start">${qz.missed.length?`<button class="btn pri" id="redo">Retry missed 重做错题</button>`:""}<button class="btn" id="again">New quiz 新测验</button></div>`;
+    if($("redo"))$("redo").onclick=()=>newQuiz(qz.missed.slice());
+    $("again").onclick=()=>newQuiz();return;
+  }
+  $("quiz").innerHTML=`<div class="qhead"><span>Question ${qz.i+1} of ${qz.items.length}</span><span>Correct ${qz.right}</span></div>
+  <div class="qbar"><i style="width:${qz.i/qz.items.length*100}%"></i></div>
+  <div class="tag" style="max-width:none"><div class="strip" style="background:${COL[st(q).status]}"></div><p class="zh">${esc(q.zh)}</p><p class="ex">${cloze(q)}</p></div>
+  <form id="qf"><label class="l" for="qa">Type the missing English 填写缺少的英文</label>
+  <input type="text" id="qa" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <div class="row" style="justify-content:flex-start"><button class="btn pri" id="qgo">Check 检查</button><button class="btn" type="button" id="qskip">I don't know 不知道</button></div></form>
+  <div id="qfb"></div>`;
+  const f=$("qf"),inp=$("qa");inp.focus();
+  f.onsubmit=e=>{e.preventDefault();if(qz.answered){qz.i++;qz.answered=false;renderQuiz();return;}check(inp.value);};
+  $("qskip").onclick=()=>{if(!qz.answered)check("");};
+}
+function check(v){
+  const q=qz.items[qz.i];const ok=v.trim()!==""&&q.ans.some(a=>norm(a)===norm(v));
+  qz.answered=true;record(q,ok);if(ok)qz.right++;else qz.missed.push(q);
+  $("qfb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Correct 正确":"Not quite 不对"}</b>: ${esc(q.ex)}${!ok&&q.tip?`<br>Tip 记忆：${esc(q.tip)}`:""}</div>`;
+  $("qgo").textContent=qz.i+1<qz.items.length?"Next 下一题":"See score 看得分";$("qskip").hidden=true;$("qa").readOnly=true;$("qgo").focus();
+}
+
+/* Mistakes and list */
+function renderMistakes(){
+  const list=ALL.filter(c=>c.wrong||st(c).status==="review"||(st(c).miss||0)>0).sort((a,b)=>(st(a).status==="review"?0:1)-(st(b).status==="review"?0:1));
+  $("mistakes").innerHTML=list.map(c=>{const p=st(c);return `<div class="mc" style="border-top-color:${COL[p.status]}"><h3>${esc(c.en)}</h3><p>${esc(c.zh)} <span class="pill" style="background:${COL[p.status]}">${LBL[p.status]}</span></p>
+  ${c.wrong?`<p>You wrote 你写的：<s>${esc(c.wrong)}</s></p><p>${esc(c.why)}</p><p><b>Tip 记忆：</b>${esc(c.tip)}</p>`:`<p>Missed ${p.miss||0} time${p.miss===1?"":"s"} in this app. 在本应用中答错 ${p.miss||0} 次。</p>${c.tip?`<p><b>Tip 记忆：</b>${esc(c.tip)}</p>`:""}`}
+  <p style="color:var(--soft)">${esc(c.ex)}</p></div>`}).join("")||"<p>No mistakes yet. 暂无错题。</p>";
+}
+let filt="all";
+function renderAll(){
+  const t=norm($("q").value),raw=$("q").value.trim();
+  const rows=ALL.filter(c=>(filt==="all"||st(c).status===filt)&&(!raw||(t&&norm(c.en).includes(t))||c.zh.includes(raw)||c.ex.toLowerCase().includes(raw.toLowerCase())));
+  $("rows").innerHTML=rows.map(c=>{const p=st(c);return `<tr><td class="en">${esc(c.en)}</td><td>${esc(c.zh)}</td><td>${esc(c.ex)}</td><td><span class="pill" style="background:${COL[p.status]}">${LBL[p.status]}</span></td></tr>`}).join("")||`<tr><td colspan="4">No matches. 没有匹配的词。</td></tr>`;
+}
+$("q").oninput=renderAll;
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));renderAll();});
+
+/* Add a word */
+$("addf").onsubmit=async e=>{
+  e.preventDefault();const w=$("addw").value.trim();const msg=$("addmsg");
+  if(!w)return;
+  if(ALL.some(c=>norm(c.en)===norm(w))){msg.textContent="Already in your word bank. 词库里已经有这个词。";return;}
+  if(!sample){msg.textContent="In this standalone copy, ask Claude in chat to add the word. It appears here after the next sync. 独立版无法自动补全，请在对话中让 Claude 添加，下次同步后会出现在这里。";return;}
+  $("addb").disabled=true;msg.textContent="Asking Claude… 正在请 Claude 补充…";
+  try{
+    const r=await sample.json(`You help a Chinese engineer who is becoming General Manager of a renewable energy operations and maintenance company in Malaysia learn business English. For the English word or phrase below, return JSON only: {"zh": short Simplified Chinese meaning, "ex": one natural work sentence (max 20 words) from renewable energy O&M, contracts, finance or team management that contains the phrase exactly as given, "tip": a short memory tip in Chinese (max 25 characters)}. Phrase: ${JSON.stringify(w)}`);
+    if(!r||typeof r.zh!=="string"||typeof r.ex!=="string")throw new Error("bad");
+    const id="w-"+norm(w).replace(/\s+/g,"-").slice(0,40)+"-"+Date.now().toString(36);
+    const item={id,en:w,zh:r.zh,ex:r.ex,cl:r.ex.toLowerCase().includes(w.toLowerCase())?r.ex.substr(r.ex.toLowerCase().indexOf(w.toLowerCase()),w.length):w,tip:typeof r.tip==="string"?r.tip:"",topic:"my words",added:today(),by:"me"};
+    item.ans=[item.cl];
+    let saved=false;
+    if(db&&loaded){try{await db.doc("words/"+id).set(item);saved=true}catch(e){}}
+    if(!saved){custom.push(item);try{localStorage.setItem(CKEY,JSON.stringify(custom))}catch(e){}}
+    rebuild();renderHead();renderAll();renderToday();
+    msg.textContent=`Added: ${w} = ${r.zh}. ${saved?"Saved to your account. 已保存到账号。":"Saved in this browser. 已保存在本浏览器。"}`;
+    $("addw").value="";
+  }catch(err){msg.textContent=err&&err.code==="not_granted"?"Claude access was turned off for this page. 此页面的 Claude 调用已关闭。":"Couldn't add it just now. Try again in a minute. 暂时无法添加，请稍后再试。";}
+  $("addb").disabled=false;
+};
+
+/* Views */
+const views=["practice","quiz","mistakes","all"];
+function show(v){views.forEach(x=>{$("v-"+x).hidden=x!==v;$("t-"+x).setAttribute("aria-selected",x===v);});
+  if(v==="practice")renderPractice();if(v==="quiz")renderQuiz();if(v==="mistakes")renderMistakes();if(v==="all")renderAll();}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+function speak(text){if(!tts)return;tts.speak(text,{language:"en"}).catch(()=>{});}
+
+rebuild();renderHead();renderToday();show("practice");
+
+/* Standalone copy: words come from the Gist, progress stays in this browser */
+const WORDS_URLS=["words.csv","https://raw.githubusercontent.com/cecilezq/english-word-bank/main/words.csv"];
+if(window.speechSynthesis&&window.SpeechSynthesisUtterance){tts={speak:(t)=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.95;speechSynthesis.speak(u);return Promise.resolve();}};document.querySelectorAll(".say").forEach(b=>b.classList.add("on"));}
+function parseCSV(t){t=t.replace(/^﻿/,"");const rows=[];let r=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
+    else if(ch==='"')q=true;else if(ch===","){r.push(f);f=""}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;r.push(f);rows.push(r);r=[];f=""}else f+=ch}
+  if(f!==""||r.length){r.push(f);rows.push(r)}
+  const h=rows.shift()||[];return rows.filter(x=>x.length>1).map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]??""])));}
+(async()=>{
+  try{
+    let res=null;for(const u of WORDS_URLS){try{const r=await fetch(u+"?t="+Date.now(),{cache:"no-store"});if(r.ok){res=r;break}}catch(e){}}if(!res)throw new Error("no words");
+    const list=parseCSV(await res.text());const base=new Set(DECK.map(c=>c.id));
+    dbWords=list.filter(w=>w.id&&!base.has(w.id)).map(w=>({id:w.id,en:w.en,zh:w.zh,ex:w.example,cl:w.blank||w.en,ans:(w.answers||w.blank||w.en).split("|").filter(Boolean),tip:w.tip,wrong:w.earlier_wrong_answer||undefined,why:w.why_wrong,topic:w.topic,added:w.added,src:w.source_url,srcTitle:w.source_title}));
+    for(const w of list){if(w.id&&!prog[w.id]&&w.status&&w.status!=="new"||(w.id&&!prog[w.id]&&+w.seen>0))prog[w.id]={id:w.id,status:["new","review","known"].includes(w.status)?w.status:"new",streak:+w.streak||0,seen:+w.seen||0,miss:+w.misses||0};}
+    rebuild();renderHead();renderToday();
+    ["practice","quiz","mistakes","all"].forEach(v=>{if(!$("v-"+v).hidden&&v!=="quiz"){queue=[];show(v);}});
+    $("save").textContent=`Standalone copy. ${ALL.length} words loaded from your word bank file; progress is saved in this browser only. 独立版：已从词库文件加载 ${ALL.length} 个词；进度只保存在本浏览器。`;
+  }catch(e){$("save").textContent="Couldn't load the latest words, so the built-in words are shown. Progress is saved in this browser only. 无法加载最新词汇，显示内置词汇；进度只保存在本浏览器。";}
+})();
+}
+</script>
+</body>
+</html>
